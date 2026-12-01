@@ -35,6 +35,13 @@
 	background-size: cover;
 }
 
+/* No card artwork yet: Glanta's sun-to-hill colours, with the Today screenshot on wide screens */
+.project-card.glanta {
+	background: url(../../images/glanta/1-today.webp) right 2rem bottom 0 / auto 90%
+			no-repeat,
+		linear-gradient(135deg, #a5552a 0%, #4f6a43 100%);
+}
+
 /* === PROJECT CARD ELEMENTS === */
 .project-header {
 	display: flex;
@@ -254,6 +261,10 @@
 
 	.project-card.ako-playrooms {
 		background-image: url(../../images/work/ako-playrooms/mobileCard.jpg);
+	}
+
+	.project-card.glanta {
+		background: linear-gradient(160deg, #a5552a 0%, #4f6a43 100%);
 	}
 
 	.project-details {
