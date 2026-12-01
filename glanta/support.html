@@ -49,7 +49,7 @@
 		/>
 
 		<!--CSS Styles -->
-		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="/glanta/glanta.css" />
 
 		<!-- Favicons -->
 		<link
@@ -75,11 +75,24 @@
 	</head>
 
 	<body>
-		<!-- Navigation placeholder -->
-		<div id="nav-placeholder"></div>
+		<!-- HEADER / NAV (same as the Glanta landing page) -->
+		<header class="site-header">
+			<a href="/glanta/" class="brand">
+				<img
+					src="/assets/images/glanta/appIcon.png"
+					alt="Glanta App Icon"
+					class="header-icon"
+				/>
+				<span>Glanta</span>
+			</a>
+			<nav>
+				<a href="/#apps">Apps</a>
+				<a href="/#about">About</a>
+				<a href="/#contact">Contact</a>
+			</nav>
+		</header>
 
-		<section class="center-body">
-			<div class="full-page-text">
+		<main class="doc">
 				<h1 id="support">Glanta Support</h1>
 				<p>
 					Glanta shows your time in daylight from Apple Watch, suggests
@@ -140,24 +153,17 @@
 					Apple Watch models and their software versions, and what you
 					expected to see.
 				</p>
-			</div>
-		</section>
+		</main>
 
-		<!-- Footer placeholder -->
-		<div id="footer-placeholder"></div>
-
-		<!-- Website scripts -->
-		<script src="/assets/js/load-components.js"></script>
-		<script src="/assets/js/app.js"></script>
-
-		<!-- Ion icons scripts -->
-		<script
-			type="module"
-			src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-		></script>
-		<script
-			nomodule
-			src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-		></script>
+		<!-- FOOTER -->
+		<footer class="site-footer">
+			<p>
+				© 2026
+				<a href="https://www.chaoticgoodcreations.co"
+					>Chaotic Good Creations</a
+				>
+				— Built with ❤️ in Aotearoa 🇳🇿
+			</p>
+		</footer>
 	</body>
 </html>
