@@ -226,7 +226,7 @@ a:hover {
 }
 
 .hero-copy {
-	padding-bottom: 9rem;
+	padding-bottom: 12rem;
 }
 
 .hero .wordmark {
@@ -249,6 +249,13 @@ a:hover {
 
 .hero .pill {
 	margin-top: 2rem;
+}
+
+.compat {
+	margin-top: 1rem;
+	max-width: 30rem;
+	font-size: 0.875rem;
+	line-height: 1.5;
 }
 
 .trust {
@@ -437,14 +444,60 @@ a:hover {
 }
 
 .watches {
-	display: flex;
-	gap: 1rem;
-	align-items: center;
+	display: grid;
+	grid-template-columns: repeat(2, 160px);
+	gap: 1.25rem;
 }
 
 .watches .watch {
 	width: 160px;
-	flex: none;
+}
+
+/* Widgets: Home Screen on a warm sky, Lock Screen on the app's navy */
+.widget-scenes {
+	display: grid;
+	gap: 1rem;
+	width: 100%;
+	max-width: 400px;
+}
+
+.home-scene {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.9rem;
+	padding: 1.1rem;
+	border-radius: 28px;
+	background: linear-gradient(180deg, #ebaa4e 0%, #f6d394 60%, #f7eedf 100%);
+	box-shadow: var(--shadow);
+}
+
+/* The 3x crops carry a little navy at the corners; round them at ~14% of the width */
+.widget {
+	width: 100%;
+	clip-path: inset(2px round 14%);
+}
+
+.widget-medium {
+	grid-column: 1 / -1;
+	clip-path: inset(2px round 14% / 29.1%); /* same corner size as 14% of the width, on a 2.08:1 widget */
+}
+
+.lock-scene {
+	display: grid;
+	justify-items: center;
+	gap: 0.75rem;
+	padding: 1.25rem 1rem;
+	border-radius: 28px;
+	background: #3b4a6b;
+	box-shadow: var(--shadow);
+}
+
+.lock-scene img:first-child {
+	width: 140px;
+}
+
+.lock-scene img:last-child {
+	width: 300px;
 }
 
 /* Mock notification on a midday sky */
@@ -847,6 +900,7 @@ a:hover {
 	}
 
 	.watches {
+		display: flex;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		padding: 0.5rem 1.5rem 1.5rem;
@@ -855,7 +909,17 @@ a:hover {
 	}
 
 	.watches .watch {
+		flex: none;
 		scroll-snap-align: center;
+	}
+
+	.widget-scenes {
+		margin: 0 auto;
+	}
+
+	.compat {
+		margin-left: auto;
+		margin-right: auto;
 	}
 
 	.evidence-intro {
