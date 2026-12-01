@@ -1,38 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-phase="afternoon">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="color-scheme" content="light dark" />
 
-		<!-- Primary Meta Tags -->
+		<title>Glanta – Time in daylight for iPhone and Apple Watch</title>
 		<meta
 			name="description"
-			content="Glanta shows how much time you spend in daylight, and when there's still good light to get outside. For iPhone and Apple Watch."
-		/>
-		<meta
-			name="keywords"
-			content="Glanta, time in daylight, daylight app, Apple Watch daylight, time outdoors, sunlight app, sunrise and sunset, iPhone app, Chaotic Good Creations"
+			content="Glanta shows your time in daylight from Apple Watch, and when there's still good light to get outside. No account, and your health data stays on your devices."
 		/>
 		<link rel="canonical" href="https://chaoticgoodcreations.co/glanta/" />
 		<meta name="author" content="Chaotic Good Creations" />
 
-		<title>Glanta – Sunlight and time outdoors | Chaotic Good Creations</title>
 		<!-- Open Graph / Social Sharing -->
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="Glanta – Sunlight and time outdoors" />
+		<meta property="og:title" content="Glanta – A clearing in your day" />
 		<meta
 			property="og:description"
-			content="Glanta shows how much time you spend in daylight, and when there's still good light to get outside. For iPhone and Apple Watch."
+			content="Glanta shows your time in daylight from Apple Watch, and when there's still good light to get outside."
 		/>
 		<meta property="og:url" content="https://chaoticgoodcreations.co/glanta/" />
 		<meta property="og:site_name" content="Chaotic Good Creations" />
 		<meta
 			property="og:image"
-			content="https://chaoticgoodcreations.co/assets/images/openGraph.jpg"
+			content="https://chaoticgoodcreations.co/assets/images/glanta/og.jpg"
+		/>
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="The Glanta wordmark on a warm sky, beside an iPhone showing the daylight ring"
 		/>
 		<meta property="og:locale" content="en_NZ" />
-		<!-- Links -->
-		<link rel="stylesheet" href="glanta.css" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<!-- After launch: <meta name="apple-itunes-app" content="app-id=6837875183" /> -->
+
+		<!-- Set the sky for the visitor's time of day before first paint; Afternoon without JS -->
+		<script>
+			(function () {
+				var d = document.documentElement;
+				d.classList.add("js");
+				function phase(h) {
+					if (h < 7) return h < 5 ? "dusk" : "first";
+					if (h < 10) return "morning";
+					if (h < 14) return "midday";
+					if (h < 17) return "afternoon";
+					if (h < 19) return "last";
+					return "dusk";
+				}
+				function set() {
+					d.dataset.phase = phase(new Date().getHours());
+				}
+				set();
+				setInterval(set, 5 * 60 * 1000);
+			})();
+		</script>
+
+		<link rel="stylesheet" href="/glanta/glanta.css" />
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
@@ -45,104 +70,546 @@
 			href="/assets/icons/favicon-32x32.png"
 		/>
 		<link rel="manifest" href="/assets/icons/site.webmanifest" />
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"name": "Glanta",
+				"operatingSystem": "iOS, watchOS",
+				"applicationCategory": "HealthApplication",
+				"description": "Glanta shows your time in daylight from Apple Watch, and when there's still good light to get outside.",
+				"url": "https://chaoticgoodcreations.co/glanta/",
+				"image": "https://chaoticgoodcreations.co/assets/images/glanta/appIcon.png",
+				"publisher": {
+					"@type": "Organization",
+					"name": "Chaotic Good Creations",
+					"url": "https://chaoticgoodcreations.co"
+				},
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "NZD"
+				}
+			}
+		</script>
 	</head>
 
 	<body>
-		<!-- HEADER / NAV -->
-		<header class="site-header">
-			<a href="/glanta/" class="brand">
-				<img
-					src="../assets/images/glanta/appIcon.png"
-					alt="Glanta App Icon"
-					class="header-icon"
-				/>
-				<span>Glanta</span>
-			</a>
-			<nav>
-				<a href="/#apps">Apps</a>
-				<a href="/#about">About</a>
-				<a href="/#contact">Contact</a>
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		<!-- HERO: the live sky, with the clearing along the bottom -->
+		<header class="hero">
+			<nav class="topbar" aria-label="Glanta">
+				<a href="/glanta/" class="brand">
+					<img
+						src="/assets/images/glanta/appIcon.png"
+						alt=""
+						width="36"
+						height="36"
+					/>
+					<span>Glanta</span>
+				</a>
+				<div class="topbar-links">
+					<a href="/glanta/support">Support</a>
+					<a href="/privacy/glanta-privacy">Privacy</a>
+				</div>
 			</nav>
+
+			<div class="hero-inner">
+				<div class="hero-copy">
+					<p class="wordmark" role="img" aria-label="Glanta">
+						<span aria-hidden="true"
+							>Gl<span class="a"
+								>a<i class="dot dot-1"></i><i class="dot dot-2"></i></span
+							>nta</span
+						>
+					</p>
+					<h1>A clearing in your day.</h1>
+					<p class="lede">
+						Glanta shows your time in daylight from Apple Watch, and when
+						there's still good light to get outside.
+					</p>
+					<!-- After launch, replace with the official black App Store badge linking to https://apps.apple.com/app/id6837875183 -->
+					<p class="pill">Coming soon to the App Store</p>
+					<p class="trust">
+						No account <span aria-hidden="true">·</span> Your health data
+						stays on your devices <span aria-hidden="true">·</span> Every
+						claim cited
+					</p>
+				</div>
+
+				<div class="hero-devices">
+					<div class="phone">
+						<img
+							src="/assets/images/glanta/today-afternoon-400.webp"
+							srcset="
+								/assets/images/glanta/today-afternoon-400.webp 400w,
+								/assets/images/glanta/today-afternoon-800.webp 800w
+							"
+							sizes="(min-width: 900px) 290px, 230px"
+							width="400"
+							height="869"
+							fetchpriority="high"
+							alt="Glanta's Today screen on iPhone: a daylight ring at 16 of 20 minutes, nearly there, with sunset at 4:01 PM and 1 hour 53 minutes of light left"
+						/>
+					</div>
+					<div class="watch">
+						<img
+							src="/assets/images/glanta/watch-1.webp"
+							width="422"
+							height="514"
+							alt="Glanta on Apple Watch: the same ring at 16 of 20 minutes, with the time of sunset and the light that's left"
+						/>
+					</div>
+				</div>
+			</div>
+
+			<svg
+				class="clearing"
+				viewBox="0 0 1440 260"
+				preserveAspectRatio="xMidYMax slice"
+				aria-hidden="true"
+				focusable="false"
+			>
+				<circle class="sun" cx="430" cy="150" r="70" />
+				<path
+					class="hill-back"
+					d="M0 170 Q260 110 560 150 T1100 130 T1440 150 V260 H0Z"
+				/>
+				<g class="trees trees-back">
+					<path d="M60 160 l28 -86 l28 86Z" />
+					<path d="M104 166 l22 -64 l22 64Z" />
+					<path d="M1300 150 l26 -80 l26 80Z" />
+					<path d="M1350 156 l22 -62 l22 62Z" />
+				</g>
+				<path class="hill" d="M0 210 Q420 140 1440 196 V260 H0Z" />
+				<g class="trees">
+					<path d="M-10 230 l40 -130 l40 130Z" />
+					<path d="M40 236 l30 -96 l30 96Z" />
+					<path d="M1350 226 l38 -124 l38 124Z" />
+					<path d="M1404 234 l28 -90 l28 90Z" />
+				</g>
+			</svg>
 		</header>
 
-		<!-- HERO -->
-		<section class="hero">
-			<img
-				src="../assets/images/glanta/appIcon.png"
-				alt="Glanta App Icon"
-				class="app-icon"
-			/>
-			<!-- Two gold dots over the first "a", positioned as in the App Store frames -->
-			<h1 class="wordmark">
-				Gl<span class="a">a<i class="dot dot-1"></i><i class="dot dot-2"></i></span>nta
-			</h1>
-			<h2>Sunlight and time outdoors</h2>
-			<p class="intro">
-				Glanta (from the Swedish <em>glänta</em>, a sunlit clearing in
-				the forest) shows how much time you spend in daylight, and when
-				there's still good light to get outside.
-			</p>
-			<p class="intro">
-				Your Apple Watch already measures Time in Daylight. Glanta turns
-				it into a ring that fills through the day, with sunrise, sunset
-				and the light that's left. No account, and your health data stays
-				on your devices and in Apple Health.
-			</p>
-			<!-- After launch, replace with the App Store badge linking to https://apps.apple.com/app/id6837875183 -->
-			<p class="coming-soon">Coming soon to the App Store</p>
-		</section>
+		<main id="main">
+			<!-- THE NAME -->
+			<section class="band name reveal">
+				<h2>Named for a clearing</h2>
+				<p>
+					In Swedish, a <em lang="sv">glänta</em> is a clearing in the
+					forest, where sunlight reaches the ground. Glanta is a small
+					clearing in a busy day: a few minutes outside for yourself, not
+					only on the school run or walking the dog.
+				</p>
+			</section>
 
-		<!-- SCREENSHOTS -->
-		<section class="white-bg">
-			<div class="screenshots">
-				<img
-					src="../assets/images/glanta/1-today.webp"
-					alt="Glanta Today screen: your daylight, at a glance, from your Apple Watch, with the light that's left"
-					width="600"
-					height="1304"
-					loading="lazy"
-				/>
-				<img
-					src="../assets/images/glanta/2-sun-path.webp"
-					alt="Sun path screen: follow the sun through your day, morning, solar noon and afternoon"
-					width="600"
-					height="1304"
-					loading="lazy"
-				/>
-				<img
-					src="../assets/images/glanta/3-evidence.webp"
-					alt="Morning light explainer: every claim cited, and how strong the evidence is"
-					width="600"
-					height="1304"
-					loading="lazy"
-				/>
-				<img
-					src="../assets/images/glanta/4-insights.webp"
-					alt="Insights screen: all your days, free, consistency rather than streaks"
-					width="600"
-					height="1304"
-					loading="lazy"
-				/>
-			</div>
-		</section>
+			<!-- HOW IT WORKS -->
+			<section class="band" aria-labelledby="how">
+				<h2 id="how" class="reveal">How it works</h2>
+				<ol class="steps">
+					<li class="card reveal">
+						<span class="step-num" aria-hidden="true">1</span>
+						<h3>Your Apple Watch notices the light.</h3>
+						<p>
+							Apple Watch records Time in Daylight on watchOS 10 or
+							later. Glanta reads it from Apple Health.
+						</p>
+					</li>
+					<li class="card reveal">
+						<span class="step-num" aria-hidden="true">2</span>
+						<h3>Your ring fills through the day.</h3>
+						<p>
+							See morning, around solar noon and afternoon, with
+							sunrise, sunset and the light that's left.
+						</p>
+					</li>
+					<li class="card reveal">
+						<span class="step-num" aria-hidden="true">3</span>
+						<h3>A calm nudge when there's good light left.</h3>
+						<p>
+							Morning light, a lunch break and a quiet chime when you
+							meet your goal. Never before sunrise, never close to
+							bed.
+						</p>
+					</li>
+				</ol>
+			</section>
 
-		<!-- LINKS -->
-		<section>
-			<div class="page-links">
-				<a href="/glanta/support">Support</a>
-				<a href="/privacy/glanta-privacy">Privacy Policy</a>
-			</div>
-		</section>
+			<!-- FEATURES -->
+			<section class="band features" aria-label="Features">
+				<div class="feature reveal">
+					<div class="feature-media">
+						<div class="phone">
+							<img
+								src="/assets/images/glanta/today-midday-400.webp"
+								srcset="
+									/assets/images/glanta/today-midday-400.webp 400w,
+									/assets/images/glanta/today-midday-800.webp 800w
+								"
+								sizes="260px"
+								width="400"
+								height="869"
+								loading="lazy"
+								alt="Today screen at midday: the goal is met at 39 of 20 minutes, with today's light, sunrise and sunset, the weather and this week's count"
+							/>
+						</div>
+					</div>
+					<div class="feature-copy">
+						<h2>Today, in one ring</h2>
+						<p>
+							Your goal fills as the day goes on, with the sun riding
+							along it.
+						</p>
+					</div>
+				</div>
 
-		<!-- FOOTER -->
+				<div class="feature reveal">
+					<div class="feature-media">
+						<div class="phone">
+							<img
+								src="/assets/images/glanta/ring-400.webp"
+								srcset="
+									/assets/images/glanta/ring-400.webp 400w,
+									/assets/images/glanta/ring-800.webp 800w
+								"
+								sizes="260px"
+								width="400"
+								height="869"
+								loading="lazy"
+								alt="The sun's path across the day from 3:43 AM to 8:21 PM, with minutes outside in the morning, around solar noon and in the afternoon"
+							/>
+						</div>
+					</div>
+					<div class="feature-copy">
+						<h2>Follow the sun</h2>
+						<p>
+							Your day line shows morning, around solar noon and
+							afternoon, with the times you were out.
+						</p>
+					</div>
+				</div>
+
+				<div class="feature reveal">
+					<div class="feature-media">
+						<div class="notify-scene">
+							<div class="notification" role="img" aria-label="Example notification from Glanta. Lunch break: Rain's due at 12:30, so here's your lunch nudge early.">
+								<img
+									src="/assets/images/glanta/appIcon.png"
+									alt=""
+									width="38"
+									height="38"
+								/>
+								<div>
+									<p class="n-meta">
+										<span>Glanta</span><span>now</span>
+									</p>
+									<p class="n-title">Lunch break</p>
+									<p class="n-body">
+										Rain's due at 12:30, so here's your lunch
+										nudge early.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="feature-copy">
+						<h2>Nudges that respect your day</h2>
+						<p>
+							A few calm notifications at most. Never before sunrise,
+							never close to bed, never a guilt trip.
+						</p>
+						<p class="note">Weather-aware nudges are part of Glanta Pro.</p>
+					</div>
+				</div>
+
+				<div class="feature feature-watch reveal">
+					<div class="feature-media">
+						<div class="watches">
+							<div class="watch">
+								<img
+									src="/assets/images/glanta/watch-1.webp"
+									width="422"
+									height="514"
+									loading="lazy"
+									alt="Watch app: the daylight ring at 16 of 20 minutes"
+								/>
+							</div>
+							<div class="watch">
+								<img
+									src="/assets/images/glanta/watch-2.webp"
+									width="422"
+									height="514"
+									loading="lazy"
+									alt="Watch app: 1 hour 53 minutes of daylight left, on the sun's path from 7:32 AM to 4:01 PM"
+								/>
+							</div>
+							<div class="watch">
+								<img
+									src="/assets/images/glanta/watch-3.webp"
+									width="422"
+									height="514"
+									loading="lazy"
+									alt="Watch app: this week, goal met on 4 of the last 7 days"
+								/>
+							</div>
+						</div>
+					</div>
+					<div class="feature-copy">
+						<h2>On your wrist</h2>
+						<p>
+							A watch app with your ring, the sun's path and your week.
+							There are complications for every watch face and the
+							Smart Stack, plus Home Screen, Lock Screen and StandBy
+							widgets, a Live Activity and Siri.
+						</p>
+					</div>
+				</div>
+
+				<div class="feature reveal">
+					<div class="feature-media">
+						<div class="phone">
+							<img
+								src="/assets/images/glanta/insights-400.webp"
+								srcset="
+									/assets/images/glanta/insights-400.webp 400w,
+									/assets/images/glanta/insights-800.webp 800w
+								"
+								sizes="260px"
+								width="400"
+								height="869"
+								loading="lazy"
+								alt="Insights: goal met on 22 of the last 30 days, with a month of daily bars and a calendar of rings"
+							/>
+						</div>
+					</div>
+					<div class="feature-copy">
+						<h2>All your days, free</h2>
+						<p>
+							Insights counts how many of the last 7 days you met your
+							goal, and every past day stays free.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- EVIDENCE -->
+			<section class="evidence" id="evidence" aria-labelledby="evidence-title">
+				<div class="evidence-inner">
+					<div class="evidence-intro reveal">
+						<h2 id="evidence-title">Honest about the evidence</h2>
+						<p>
+							Every benefit Glanta mentions links to the study behind
+							it and says how strong the evidence is.
+						</p>
+						<div class="phone">
+							<img
+								src="/assets/images/glanta/why-400.webp"
+								srcset="
+									/assets/images/glanta/why-400.webp 400w,
+									/assets/images/glanta/why-800.webp 800w
+								"
+								sizes="240px"
+								width="400"
+								height="869"
+								loading="lazy"
+								alt="Glanta's Morning light sheet in the app, with its evidence label and sources"
+							/>
+						</div>
+					</div>
+					<ul class="claims">
+						<li class="card claim reveal">
+							<span class="chip">Lab evidence is strong; real-world effects vary</span>
+							<p class="claim-text">
+								Bright light early in your day helps set your body
+								clock, which supports sleepiness at night and easier
+								mornings.
+							</p>
+							<p class="sources">
+								Sources:
+								<a href="https://doi.org/10.1371/journal.pbio.3001571"
+									>Brown et al. 2022</a
+								>,
+								<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2342968/"
+									>Khalsa et al. 2003</a
+								>
+							</p>
+						</li>
+						<li class="card claim reveal">
+							<span class="chip">Association, not proven cause</span>
+							<p class="claim-text">
+								More daylight during the day is linked with better
+								mood and sleep.
+							</p>
+							<p class="sources">
+								Source:
+								<a href="https://doi.org/10.1016/j.jad.2021.08.056"
+									>Burns et al. 2021</a
+								>, about 400,000 adults
+							</p>
+						</li>
+						<li class="card claim reveal">
+							<span class="chip">Association, not proven cause</span>
+							<p class="claim-text">
+								Around 2 hours a week in nature, like parks, woods or
+								the coast, is linked with better health and
+								wellbeing.
+							</p>
+							<p class="sources">
+								Source:
+								<a href="https://doi.org/10.1038/s41598-019-44097-3"
+									>White et al. 2019</a
+								>
+							</p>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<!-- PRIVACY -->
+			<section class="band" aria-labelledby="privacy">
+				<h2 id="privacy" class="reveal">Private by design</h2>
+				<ul class="points">
+					<li class="card reveal">
+						<h3>No account.</h3>
+						<p>There's nothing to sign up for.</p>
+					</li>
+					<li class="card reveal">
+						<h3>Your health data stays on your devices.</h3>
+						<p>It's never sent to us.</p>
+					</li>
+					<li class="card reveal">
+						<h3>Anonymous analytics.</h3>
+						<p>
+							They count how the app is used and never include health
+							data.
+						</p>
+					</li>
+				</ul>
+				<p class="more reveal">
+					<a href="/privacy/glanta-privacy">Read the privacy policy</a>
+				</p>
+			</section>
+
+			<!-- FREE AND PRO -->
+			<section class="band" aria-labelledby="plans">
+				<h2 id="plans" class="reveal">Free, with Pro when you want more</h2>
+				<div class="plans">
+					<div class="card plan reveal">
+						<h3>Free</h3>
+						<ul>
+							<li>Today, and all your past days</li>
+							<li>The watch app and widgets</li>
+							<li>Morning and lunch nudges</li>
+							<li>Why sheets, with the study behind each claim</li>
+						</ul>
+					</div>
+					<div class="card plan plan-pro reveal">
+						<h3>Glanta Pro</h3>
+						<ul>
+							<li>Trends</li>
+							<li>Last light, a calm nudge before sunset</li>
+							<li>
+								Weather-aware nudges, sun protection times and the
+								driest hours
+							</li>
+							<li>Goal suggestions that fit the season</li>
+						</ul>
+						<p class="plan-note">
+							One-time or yearly. Family Sharing. No trials.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- FAQ -->
+			<section class="band faq" aria-labelledby="faq">
+				<h2 id="faq" class="reveal">Good to know</h2>
+				<div class="faq-list reveal">
+					<details>
+						<summary>Which Apple Watch do I need?</summary>
+						<p>
+							Glanta shows Time in Daylight from Apple Health. Apple
+							Watch records it on watchOS 10 or later, on models with
+							an ambient light sensor.
+						</p>
+					</details>
+					<details>
+						<summary>I don't have an Apple Watch.</summary>
+						<p>
+							Start the timer when you head out, or tap Log time
+							outside on Today to add time by hand. Both save to Apple
+							Health as Time in Daylight.
+						</p>
+					</details>
+					<details>
+						<summary>Does shade or a cloudy day count?</summary>
+						<p>
+							Yes. Open shade and heavy cloud are still many times
+							brighter than indoors, and your watch counts them as Time
+							in Daylight. Deep shade or a dark, stormy sky may not be
+							bright enough for your watch to count.
+						</p>
+					</details>
+					<details>
+						<summary>Is Glanta medical advice?</summary>
+						<p>
+							No. Glanta is a wellness app. It links every claim to the
+							study behind it and says how strong the evidence is, but
+							it isn't medical advice.
+						</p>
+					</details>
+				</div>
+				<p class="more reveal">
+					<a href="/glanta/support">More answers on the support page</a>
+				</p>
+			</section>
+
+			<!-- CLOSING: a last-light sky -->
+			<section class="closing" aria-labelledby="closing">
+				<h2 id="closing">There's still light today.</h2>
+				<p class="pill">Coming soon to the App Store</p>
+			</section>
+		</main>
+
 		<footer class="site-footer">
 			<p>
 				© 2026
-				<a href="https://www.chaoticgoodcreations.co"
-					>Chaotic Good Creations</a
-				>
+				<a href="https://chaoticgoodcreations.co">Chaotic Good Creations</a>
 				— Built with ❤️ in Aotearoa 🇳🇿
 			</p>
 		</footer>
+
+		<script src="/glanta/wordmark.js"></script>
+		<script>
+			// Gentle fade-and-rise as sections scroll in (skipped for reduced motion; CSS shows everything without JS)
+			(function () {
+				var els = document.querySelectorAll(".reveal");
+				if (
+					!("IntersectionObserver" in window) ||
+					matchMedia("(prefers-reduced-motion: reduce)").matches
+				) {
+					els.forEach(function (e) {
+						e.classList.add("in");
+					});
+					return;
+				}
+				var io = new IntersectionObserver(
+					function (entries) {
+						entries.forEach(function (e) {
+							if (e.isIntersecting) {
+								e.target.classList.add("in");
+								io.unobserve(e.target);
+							}
+						});
+					},
+					{ rootMargin: "0px 0px -8% 0px" }
+				);
+				els.forEach(function (e) {
+					io.observe(e);
+				});
+			})();
+		</script>
 	</body>
 </html>
