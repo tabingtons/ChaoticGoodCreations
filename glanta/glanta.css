@@ -1,50 +1,50 @@
 /* Glanta: landing and support pages. Brand values from Glanta's design docs. */
 
 /* Sky colours are registered so a phase change blends slowly instead of snapping */
-@property --s1 { syntax: "<color>"; inherits: true; initial-value: #ebaa4e; }
-@property --s2 { syntax: "<color>"; inherits: true; initial-value: #f6d394; }
-@property --s3 { syntax: "<color>"; inherits: true; initial-value: #f7eedf; }
+@property --s1 { syntax: "<color>"; inherits: true; initial-value: #7da9ee; }
+@property --s2 { syntax: "<color>"; inherits: true; initial-value: #ffd68a; }
+@property --s3 { syntax: "<color>"; inherits: true; initial-value: #fff3cc; }
 
 :root {
-	--gold: #f2b544;
-	--deep-gold: #ba7815; /* 3.2:1 on cream: large text and accents only */
-	--cream: #f7f1e6;
+	--gold: #ffa000; /* the sun: a fill, never text */
+	--deep-gold: #c44a00; /* the wordmark's specks and small accents, never body text */
+	--cream: #fff8ec;
 	--card: #ffffff;
-	--ink: #3a2a18;
-	--ink-soft: #5a4430;
-	--forest: #2f4a3a;
+	--ink: #1e1a3a;
+	--ink-soft: #3b3660;
+	--forest: #1e1a3a; /* headings and links: navy, like the app (Sunbeam, Dec 2026) */
 	--meadow: #6f9870;
-	--line: rgba(58, 42, 24, 0.1);
-	--shadow: 0 1px 2px rgba(58, 42, 24, 0.05), 0 8px 28px rgba(58, 42, 24, 0.07);
+	--line: rgba(30, 26, 58, 0.1);
+	--shadow: 0 1px 2px rgba(30, 26, 58, 0.05), 0 8px 28px rgba(30, 26, 58, 0.07);
 	--serif: "New York", ui-serif, Georgia, serif;
 	--sans: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
 	--rounded: ui-rounded, -apple-system, system-ui, sans-serif;
 	--radius: 20px;
 
 	/* Afternoon is the default sky (and the no-JS sky) */
-	--s1: #ebaa4e;
-	--s2: #f6d394;
-	--s3: #f7eedf;
-	--sky-ink: #3a2a18;
+	--s1: #7da9ee;
+	--s2: #ffd68a;
+	--s3: #fff3cc;
+	--sky-ink: #1e1a3a;
 }
 
 /* The sky for the visitor's time of day (set by a small script in <head>) */
-[data-phase="first"] { --s1: #ae93b0; --s2: #f4a987; --s3: #f9d3ae; --sky-ink: #3a2a22; }
-[data-phase="morning"] { --s1: #ee9a5e; --s2: #f5cb97; --s3: #f7ece0; --sky-ink: #3a2a18; }
-[data-phase="midday"] { --s1: #5e9dd6; --s2: #a9d0ee; --s3: #f1f2ec; --sky-ink: #1f2e3d; }
-[data-phase="afternoon"] { --s1: #ebaa4e; --s2: #f6d394; --s3: #f7eedf; --sky-ink: #3a2a18; }
-[data-phase="last"] { --s1: #d5776c; --s2: #eba98c; --s3: #f3d79a; --sky-ink: #3a2218; }
-[data-phase="dusk"] { --s1: #141a33; --s2: #262c52; --s3: #4a3f66; --sky-ink: #ede6f5; }
+[data-phase="first"] { --s1: #9a8cd8; --s2: #f6b4c0; --s3: #ffe2b8; --sky-ink: #1e1a3a; }
+[data-phase="morning"] { --s1: #8fb4f0; --s2: #ffd9a0; --s3: #fff6dc; --sky-ink: #1e1a3a; }
+[data-phase="midday"] { --s1: #5fa6f2; --s2: #cfe6fa; --s3: #fff7d6; --sky-ink: #1e1a3a; }
+[data-phase="afternoon"] { --s1: #7da9ee; --s2: #ffd68a; --s3: #fff3cc; --sky-ink: #1e1a3a; }
+[data-phase="last"] { --s1: #9c82d4; --s2: #ff9f8c; --s3: #ffd27a; --sky-ink: #1e1a3a; }
+[data-phase="dusk"] { --s1: #231c5c; --s2: #4b2f84; --s3: #8a4a86; --sky-ink: #f4f1ff; }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--cream: #16140f;
-		--card: #221e17;
-		--ink: #f3ebda;
-		--ink-soft: #d6cab3;
-		--forest: #cfe0cf;
-		--deep-gold: #f2b544;
-		--line: rgba(243, 235, 218, 0.12);
+		--cream: #10131f;
+		--card: #1c2033;
+		--ink: #f4f1ff;
+		--ink-soft: #c9c4e6;
+		--forest: #f4f1ff;
+		--deep-gold: #ffd447;
+		--line: rgba(244, 241, 255, 0.12);
 		--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.25);
 	}
 }
@@ -142,7 +142,7 @@ a:hover {
 	position: absolute;
 	border-radius: 50%;
 	background: var(--deep-gold);
-	box-shadow: 0 0 0.09em 0.03em rgba(242, 181, 68, 0.55);
+	box-shadow: 0 0 0.09em 0.03em rgba(255, 212, 71, 0.55);
 }
 
 .wordmark .dot-1 { width: 0.13em; height: 0.13em; left: 0.07em; top: 0.07em; }
@@ -158,10 +158,10 @@ a:hover {
 	padding: 0.7rem 1.4rem;
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.88);
-	color: #3a2a18;
+	color: #1e1a3a;
 	font-weight: 600;
 	font-size: 1rem;
-	box-shadow: 0 6px 20px rgba(58, 42, 24, 0.12);
+	box-shadow: 0 6px 20px rgba(30, 26, 58, 0.12);
 }
 
 /* --- Hero --- */
@@ -292,8 +292,8 @@ a:hover {
 }
 
 .clearing .sun {
-	fill: #eda533;
-	filter: drop-shadow(0 0 24px rgba(242, 181, 68, 0.7));
+	fill: #ffa000;
+	filter: drop-shadow(0 0 24px rgba(255, 212, 71, 0.75));
 	animation: glint 9s ease-in-out infinite alternate;
 }
 
@@ -316,7 +316,7 @@ a:hover {
 	padding: 9px;
 	border-radius: 46px;
 	background: #1d1a17;
-	box-shadow: 0 30px 60px rgba(58, 42, 24, 0.22), 0 6px 16px rgba(58, 42, 24, 0.14);
+	box-shadow: 0 30px 60px rgba(30, 26, 58, 0.22), 0 6px 16px rgba(30, 26, 58, 0.14);
 }
 
 .phone img {
@@ -329,7 +329,7 @@ a:hover {
 	padding: 12px;
 	border-radius: 26% / 22%;
 	background: #1d1a17;
-	box-shadow: 0 20px 40px rgba(58, 42, 24, 0.22), 0 4px 12px rgba(58, 42, 24, 0.14);
+	box-shadow: 0 20px 40px rgba(30, 26, 58, 0.22), 0 4px 12px rgba(30, 26, 58, 0.14);
 }
 
 .watch img {
@@ -400,7 +400,7 @@ a:hover {
 	margin-bottom: 1rem;
 	border-radius: 50%;
 	background: var(--gold);
-	color: #3a2a18;
+	color: #1e1a3a;
 	font-family: var(--rounded);
 	font-weight: 700;
 }
@@ -467,7 +467,7 @@ a:hover {
 	gap: 0.9rem;
 	padding: 1.1rem;
 	border-radius: 28px;
-	background: linear-gradient(180deg, #ebaa4e 0%, #f6d394 60%, #f7eedf 100%);
+	background: linear-gradient(180deg, #7da9ee 0%, #ffd68a 60%, #fff3cc 100%);
 	box-shadow: var(--shadow);
 }
 
@@ -506,7 +506,7 @@ a:hover {
 	max-width: 420px;
 	padding: 4.5rem 1.25rem;
 	border-radius: 32px;
-	background: linear-gradient(180deg, #5e9dd6 0%, #a9d0ee 60%, #f1f2ec 100%);
+	background: linear-gradient(180deg, #5fa6f2 0%, #cfe6fa 60%, #fff7d6 100%);
 	box-shadow: var(--shadow);
 }
 
@@ -519,8 +519,8 @@ a:hover {
 	background: rgba(255, 255, 255, 0.82);
 	-webkit-backdrop-filter: blur(16px);
 	backdrop-filter: blur(16px);
-	color: #1f2e3d;
-	box-shadow: 0 8px 24px rgba(31, 46, 61, 0.15);
+	color: #1e1a3a;
+	box-shadow: 0 8px 24px rgba(30, 26, 58, 0.15);
 }
 
 .notification img {
@@ -535,7 +535,7 @@ a:hover {
 	font-size: 0.75rem;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
-	color: #4a5866;
+	color: #3b3660;
 }
 
 .n-title {
@@ -552,7 +552,7 @@ a:hover {
 .evidence {
 	margin-top: 6rem;
 	padding: 5.5rem 1.5rem;
-	background: linear-gradient(180deg, transparent, rgba(242, 181, 68, 0.12) 18%, rgba(242, 181, 68, 0.12) 82%, transparent);
+	background: linear-gradient(180deg, transparent, rgba(255, 160, 0, 0.1) 18%, rgba(255, 160, 0, 0.1) 82%, transparent);
 }
 
 .evidence-inner {
@@ -588,7 +588,7 @@ a:hover {
 	display: inline-block;
 	padding: 0.3rem 0.75rem;
 	border-radius: 999px;
-	background: rgba(242, 181, 68, 0.22);
+	background: rgba(255, 160, 0, 0.22);
 	color: var(--ink);
 	font-family: var(--rounded);
 	font-size: 0.85rem;
@@ -679,8 +679,8 @@ a:hover {
 	margin-top: 6rem;
 	padding: 6rem 1.5rem;
 	text-align: center;
-	color: #3a2218;
-	background: linear-gradient(180deg, #d5776c 0%, #eba98c 55%, #f3d79a 100%);
+	color: #1e1a3a;
+	background: linear-gradient(180deg, #9c82d4 0%, #ff9f8c 55%, #ffd27a 100%);
 }
 
 .closing h2 {
