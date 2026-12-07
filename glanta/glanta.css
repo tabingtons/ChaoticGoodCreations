@@ -152,16 +152,21 @@ a:hover {
 .wm-georgia .wordmark .dot-1 { left: 0.09em; top: 0.12em; }
 .wm-georgia .wordmark .dot-2 { left: 0.29em; top: 0.21em; }
 
-/* --- Pill (stands in for the App Store badge until launch) --- */
-.pill {
+/* --- App Store badge (Apple's artwork; keep it at least 40px tall) --- */
+.appstore-badge {
 	display: inline-block;
-	padding: 0.7rem 1.4rem;
-	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.88);
-	color: #1e1a3a;
-	font-weight: 600;
-	font-size: 1rem;
-	box-shadow: 0 6px 20px rgba(30, 26, 58, 0.12);
+	border-radius: 10px;
+}
+
+.appstore-badge img {
+	display: block;
+	width: auto;
+	height: 3.375rem;
+}
+
+.appstore-badge:focus-visible {
+	outline: 3px solid #1e1a3a;
+	outline-offset: 4px;
 }
 
 /* --- Hero --- */
@@ -247,7 +252,7 @@ a:hover {
 	line-height: 1.5;
 }
 
-.hero .pill {
+.hero .appstore-badge {
 	margin-top: 2rem;
 }
 
