@@ -77,6 +77,14 @@
     <priority>0.5</priority>
   </url>
 
+  <!-- Glanta press kit -->
+  <url>
+    <loc>https://chaoticgoodcreations.co/glanta/press/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
   <!-- Keepsake Journal -->
   <url>
     <loc>https://chaoticgoodcreations.co/keepsake/journal/</loc>
