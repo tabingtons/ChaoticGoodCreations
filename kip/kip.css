@@ -293,12 +293,12 @@ main {
 	font-size: 16px;
 	margin: 0;
 }
-/* Coffee Nap: Kip's signature mode, with Kip and a coffee in the corner */
+/* Each mode has its Kip in the corner; Coffee Nap, Kip's signature mode, gets a honey outline */
 .modes .coffee {
 	background: linear-gradient(160deg, #4f4788, var(--card));
 	box-shadow: inset 0 0 0 1.5px rgba(255, 200, 97, 0.55);
 }
-.modes .coffee img {
+.modes img {
 	position: absolute;
 	top: 6px;
 	right: 6px;
