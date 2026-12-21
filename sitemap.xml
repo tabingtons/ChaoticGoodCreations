@@ -189,6 +189,22 @@
     <priority>0.5</priority>
   </url>
 
+  <!-- Kip app page -->
+  <url>
+    <loc>https://chaoticgoodcreations.co/kip/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Kip support -->
+  <url>
+    <loc>https://chaoticgoodcreations.co/kip/support</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <!-- Services page - Key conversion page -->
   <url>
     <loc>https://chaoticgoodcreations.co/services.html</loc>
@@ -261,6 +277,14 @@
   <url>
     <loc>https://chaoticgoodcreations.co/privacy/glanta-privacy</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <!-- Kip privacy policy -->
+  <url>
+    <loc>https://chaoticgoodcreations.co/privacy/kip-privacy</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

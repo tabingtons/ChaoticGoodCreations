@@ -1,0 +1,462 @@
+/* Kip: landing and support pages. Dark only, in the app's dusk palette (Kip design system). */
+
+:root {
+	color-scheme: dark;
+	--night: #2e2a4f;
+	--night-deep: #1d1a33;
+	--card: #3b3663;
+	--honey: #ffc861;
+	--fern: #a8d5a2;
+	--ink: #f6f1e7;
+	--ink-soft: #c9c3e3;
+	--ink-faint: #9d96c4;
+	--line: rgba(246, 241, 231, 0.1);
+	--sans: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+	--rounded: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+	--radius: 24px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--night-deep);
+	color: var(--ink);
+	font: 17px/1.55 var(--sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+img {
+	max-width: 100%;
+	display: block;
+}
+
+a {
+	color: var(--honey);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--rounded);
+	line-height: 1.15;
+	margin: 0 0 0.4em;
+}
+
+.skip-link {
+	position: absolute;
+	left: -999px;
+}
+.skip-link:focus {
+	left: 16px;
+	top: 16px;
+	background: var(--honey);
+	color: var(--night-deep);
+	padding: 8px 14px;
+	border-radius: 999px;
+	z-index: 10;
+}
+
+.wrap {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.eyebrow {
+	color: var(--honey);
+	font: 700 13px/1 var(--rounded);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	margin: 0 0 12px;
+}
+
+.button {
+	display: inline-block;
+	background: var(--honey);
+	color: var(--night-deep);
+	font: 600 17px/1 var(--rounded);
+	padding: 16px 28px;
+	border-radius: 999px;
+	text-decoration: none;
+}
+
+.card {
+	background: var(--card);
+	border-radius: var(--radius);
+	padding: 24px;
+}
+
+/* --- Top bar --- */
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 20px 0;
+}
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--ink);
+	text-decoration: none;
+	font: 700 20px/1 var(--rounded);
+}
+.brand img {
+	border-radius: 9px;
+}
+.topbar-links a {
+	color: var(--ink-soft);
+	text-decoration: none;
+	margin-left: 20px;
+}
+.topbar-links a:hover {
+	color: var(--ink);
+}
+
+/* --- Hero: the night sky over Kip's burrow --- */
+.hero {
+	background: linear-gradient(180deg, #1f1c3b 0%, var(--night) 45%, #3e3870 80%, var(--night) 100%);
+	position: relative;
+	overflow: hidden;
+}
+.hero::after {
+	/* the burrow's ground fades into the page */
+	content: "";
+	display: block;
+	height: 72px;
+	margin-top: -2px;
+	background: linear-gradient(var(--night), var(--night-deep));
+}
+.hero::before {
+	/* a few stars */
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff8 50%, transparent 51%),
+		radial-gradient(1px 1px at 28% 32%, #fff6 50%, transparent 51%),
+		radial-gradient(1.5px 1.5px at 47% 12%, #fff7 50%, transparent 51%),
+		radial-gradient(1px 1px at 66% 26%, #fff6 50%, transparent 51%),
+		radial-gradient(1.5px 1.5px at 82% 14%, #fff8 50%, transparent 51%),
+		radial-gradient(1px 1px at 91% 38%, #fff5 50%, transparent 51%);
+	pointer-events: none;
+}
+.hero-copy {
+	position: relative;
+	text-align: center;
+	max-width: 680px;
+	margin: 0 auto;
+	padding: 40px 0 8px;
+}
+.hero h1 {
+	font-size: clamp(40px, 7vw, 64px);
+	font-weight: 800;
+}
+.lede {
+	font-size: clamp(18px, 2.4vw, 21px);
+	color: var(--ink-soft);
+	margin: 0 auto 28px;
+}
+.soon {
+	display: inline-block;
+	border: 1px solid var(--line);
+	background: rgba(255, 255, 255, 0.06);
+	border-radius: 999px;
+	padding: 12px 22px;
+	font: 600 16px/1 var(--rounded);
+}
+.trust {
+	color: var(--ink-faint);
+	font-size: 15px;
+	margin-top: 20px;
+}
+
+/* The burrow is three layers, 2.5x as wide as Kip's square, with Kip asleep between the back and the moss. */
+.burrow {
+	position: relative;
+	width: min(1100px, max(130vw, 680px));
+	left: 50%;
+	transform: translateX(-50%);
+	aspect-ratio: 5 / 2;
+	margin-top: calc(min(1100px, max(130vw, 680px)) * -0.11); /* the layers' empty sky overlaps the copy */
+}
+.burrow img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.burrow .kip {
+	left: 30%;
+	width: 40%;
+}
+.burrow .front {
+	z-index: 2;
+}
+
+/* --- Bands --- */
+main {
+	background: var(--night-deep);
+}
+.band {
+	padding: 72px 0;
+}
+.band > .wrap > h2,
+.center {
+	text-align: center;
+}
+.band h2 {
+	font-size: clamp(30px, 4.5vw, 42px);
+}
+.band-intro {
+	color: var(--ink-soft);
+	text-align: center;
+	max-width: 620px;
+	margin: 0 auto 40px;
+}
+
+.steps {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.steps .num {
+	display: inline-grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--honey);
+	color: var(--night-deep);
+	font: 700 17px/1 var(--rounded);
+	margin-bottom: 14px;
+}
+.steps h3 {
+	font-size: 20px;
+}
+.steps p,
+.modes p {
+	color: var(--ink-soft);
+	margin: 0;
+}
+
+.modes {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.modes .card {
+	padding: 20px;
+}
+.modes h3 {
+	font-size: 19px;
+	margin-bottom: 2px;
+}
+.modes .len {
+	color: var(--honey);
+	font: 600 15px/1.4 var(--rounded);
+	margin-bottom: 8px;
+}
+.modes .featured {
+	background: linear-gradient(160deg, #4a4380, var(--card));
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	grid-column: 1 / -1;
+}
+.modes .featured img {
+	width: 120px;
+	flex: none;
+}
+
+/* Phones: screenshots cropped above the tab bar */
+.phone {
+	border-radius: 38px;
+	overflow: hidden;
+	border: 6px solid #0f0d1c;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+	aspect-ratio: 1206 / 2330;
+	background: var(--night);
+}
+.phone img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+.feature {
+	display: grid;
+	grid-template-columns: 280px 1fr;
+	gap: 56px;
+	align-items: center;
+	max-width: 860px;
+	margin: 0 auto 72px;
+}
+.feature:nth-child(even) {
+	grid-template-columns: 1fr 280px;
+}
+.feature:nth-child(even) .phone {
+	order: 2;
+}
+.feature h2 {
+	font-size: clamp(28px, 4vw, 36px);
+}
+.feature p {
+	color: var(--ink-soft);
+}
+.feature .note {
+	color: var(--fern);
+	font-size: 15px;
+}
+@media (max-width: 720px) {
+	.feature,
+	.feature:nth-child(even) {
+		grid-template-columns: 1fr;
+		gap: 28px;
+		text-align: center;
+	}
+	.feature .phone,
+	.feature:nth-child(even) .phone {
+		order: 0;
+		width: 240px;
+		margin: 0 auto;
+	}
+}
+
+.pro {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	max-width: 860px;
+	margin: 0 auto;
+}
+@media (max-width: 720px) {
+	.pro {
+		grid-template-columns: 1fr;
+	}
+	.modes .featured {
+		flex-direction: column;
+		text-align: center;
+	}
+}
+.pro h3 {
+	font-size: 21px;
+}
+.pro ul {
+	margin: 0;
+	padding-left: 1.1em;
+	color: var(--ink-soft);
+}
+.pro li {
+	margin: 4px 0;
+}
+
+.private {
+	text-align: center;
+	max-width: 640px;
+	margin: 0 auto;
+}
+.private img {
+	width: 140px;
+	margin: 0 auto 8px;
+}
+.private p {
+	color: var(--ink-soft);
+}
+.fine {
+	color: var(--ink-faint);
+	font-size: 14px;
+}
+
+/* --- Support page --- */
+.support-header {
+	text-align: center;
+	padding: 24px 0 8px;
+}
+.support-header h1 {
+	font-size: clamp(36px, 6vw, 52px);
+}
+.support-header .intro {
+	color: var(--ink-soft);
+	margin: 0 0 24px;
+}
+.topics {
+	list-style: none;
+	padding: 0;
+	margin: 28px 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+}
+.topics a {
+	display: inline-block;
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--ink);
+	text-decoration: none;
+	font-size: 15px;
+}
+.support {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 24px 24px 72px;
+}
+.topic {
+	margin-top: 48px;
+}
+.topic h2 {
+	font-size: 26px;
+	margin-bottom: 16px;
+}
+.qa {
+	margin-bottom: 12px;
+}
+.qa h3 {
+	font-size: 19px;
+}
+.qa p {
+	color: var(--ink-soft);
+	margin: 0;
+}
+.qa p + p {
+	margin-top: 10px;
+}
+.contact-card {
+	margin-top: 48px;
+	text-align: center;
+}
+.contact-card p {
+	color: var(--ink-soft);
+}
+
+/* --- Footer --- */
+.site-footer {
+	text-align: center;
+	padding: 32px 24px 48px;
+	color: var(--ink-faint);
+	font-size: 14px;
+	border-top: 1px solid var(--line);
+}
+.site-footer a {
+	color: var(--ink-soft);
+}
+.site-footer nav a {
+	margin: 0 10px;
+}
+
+.support .topic:first-child {
+	margin-top: 0;
+}
+.support-header {
+	padding-bottom: 32px;
+}
