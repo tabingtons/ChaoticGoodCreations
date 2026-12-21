@@ -248,32 +248,62 @@ main {
 }
 
 .modes {
+	list-style: none;
+	padding: 0;
+	margin: 0;
 	display: grid;
-	gap: 16px;
-	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 14px;
+	grid-template-columns: repeat(5, 1fr);
+	align-items: stretch;
+}
+@media (max-width: 960px) {
+	.modes {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.modes .coffee {
+		grid-column: 1 / -1;
+	}
+}
+@media (max-width: 520px) {
+	.modes {
+		grid-template-columns: 1fr;
+	}
 }
 .modes .card {
-	padding: 20px;
+	padding: 22px 20px;
+	position: relative;
 }
 .modes h3 {
 	font-size: 19px;
-	margin-bottom: 2px;
+	margin-bottom: 6px;
 }
 .modes .len {
+	color: var(--ink-faint);
+	font: 600 14px/1 var(--rounded);
+	margin: 0 0 14px;
+}
+.modes .len span {
+	display: block;
 	color: var(--honey);
-	font: 600 15px/1.4 var(--rounded);
-	margin-bottom: 8px;
+	font: 800 44px/1 var(--rounded);
+	margin-bottom: 4px;
 }
-.modes .featured {
-	background: linear-gradient(160deg, #4a4380, var(--card));
-	display: flex;
-	gap: 12px;
-	align-items: center;
-	grid-column: 1 / -1;
+.modes p {
+	color: var(--ink-soft);
+	font-size: 16px;
+	margin: 0;
 }
-.modes .featured img {
-	width: 120px;
-	flex: none;
+/* Coffee Nap: Kip's signature mode, with Kip and a coffee in the corner */
+.modes .coffee {
+	background: linear-gradient(160deg, #4f4788, var(--card));
+	box-shadow: inset 0 0 0 1.5px rgba(255, 200, 97, 0.55);
+}
+.modes .coffee img {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 84px;
+	height: 84px;
 }
 
 /* Phones: screenshots cropped above the tab bar */
@@ -341,10 +371,6 @@ main {
 @media (max-width: 720px) {
 	.pro {
 		grid-template-columns: 1fr;
-	}
-	.modes .featured {
-		flex-direction: column;
-		text-align: center;
 	}
 }
 .pro h3 {
