@@ -194,6 +194,21 @@ h3 {
 	left: 30%;
 	width: 40%;
 }
+.burrow .walker {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 30%;
+	width: 40%;
+	background-size: 1000% 900%;
+	background-repeat: no-repeat;
+}
+.burrow .walker.front {
+	z-index: 1;
+}
+.burrow .walker.idle-bob {
+	transform-origin: 33% 87%;
+}
 .burrow .front {
 	z-index: 2;
 }
@@ -586,4 +601,8 @@ main {
 }
 @keyframes kip-twinkle {
 	50% { opacity: 0.45; }
+}
+
+[hidden] {
+	display: none !important;
 }

@@ -114,6 +114,7 @@
 			<div class="burrow" role="img" aria-label="Kip the kiwi, asleep in a mossy burrow under the night sky">
 				<img src="/assets/images/kip/burrow-back.webp" alt="" fetchpriority="high" />
 				<img class="kip idle-breathe" src="/assets/images/kip/kip-walkout-00.webp" alt="" />
+				<div class="walker" hidden></div>
 				<img src="/assets/images/kip/burrow-mid.webp" alt="" />
 				<img class="front" src="/assets/images/kip/burrow-front.webp" alt="" />
 			</div>
@@ -324,5 +325,27 @@
 				— Built with ❤️ in Aotearoa 🇳🇿
 			</p>
 		</footer>
+		<!-- The burrow Kip wakes, stands and walks out, as in onboarding (87 frames, 30 fps; in front of the moss from frame 41) -->
+		<script>
+			(function () {
+				if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+				var sleeper = document.querySelector(".burrow .kip"), walker = document.querySelector(".burrow .walker");
+				var sheet = new Image();
+				sheet.src = "/assets/images/kip/kip-walkout-sheet.webp";
+				sheet.decode().then(function () {
+					setTimeout(function () {
+						walker.style.backgroundImage = "url(" + sheet.src + ")";
+						walker.hidden = false;
+						sleeper.hidden = true;
+						var i = 0;
+						var t = setInterval(function () {
+							walker.style.backgroundPosition = ((i % 10) * 100) / 9 + "% " + (Math.floor(i / 10) * 100) / 8 + "%";
+							if (i === 41) walker.classList.add("front");
+							if (++i > 86) { clearInterval(t); walker.classList.add("idle-bob"); }
+						}, 1000 / 30);
+					}, 4000); // a few breaths first
+				}).catch(function () {});
+			})();
+		</script>
 	</body>
 </html>
