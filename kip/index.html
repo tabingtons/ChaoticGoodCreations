@@ -31,6 +31,20 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<!-- At launch: add <meta name="apple-itunes-app" content="app-id=…"> and swap the "Coming soon" pill for the App Store badge -->
 
+		<!-- Scroll reveal: content is visible without JS or with Reduce Motion -->
+		<script>
+			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				document.documentElement.classList.add("js");
+				addEventListener("DOMContentLoaded", function () {
+					var seen = new IntersectionObserver(function (entries) {
+						entries.forEach(function (e) {
+							if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+						});
+					}, { rootMargin: "0px 0px -10% 0px" });
+					document.querySelectorAll(".reveal").forEach(function (el) { seen.observe(el); });
+				});
+			}
+		</script>
 		<link rel="stylesheet" href="/kip/kip.css" />
 		<link
 			rel="apple-touch-icon"
@@ -99,7 +113,7 @@
 
 			<div class="burrow" role="img" aria-label="Kip the kiwi, asleep in a mossy burrow under the night sky">
 				<img src="/assets/images/kip/burrow-back.webp" alt="" fetchpriority="high" />
-				<img class="kip" src="/assets/images/kip/kip-walkout-00.webp" alt="" />
+				<img class="kip idle-breathe" src="/assets/images/kip/kip-walkout-00.webp" alt="" />
 				<img src="/assets/images/kip/burrow-mid.webp" alt="" />
 				<img class="front" src="/assets/images/kip/burrow-front.webp" alt="" />
 			</div>
@@ -114,17 +128,17 @@
 						fifteen. Kip counts your nap from when you fall asleep.
 					</p>
 					<ol class="steps">
-						<li class="card">
+						<li class="card reveal">
 							<span class="num" aria-hidden="true">1</span>
 							<h3>Start a nap</h3>
 							<p>From the app, your watch, Siri, the Action button or Control Center.</p>
 						</li>
-						<li class="card">
+						<li class="card reveal">
 							<span class="num" aria-hidden="true">2</span>
 							<h3>Drift off</h3>
 							<p>Your Apple Watch quietly looks for a calmer heart rate and a still wrist.</p>
 						</li>
-						<li class="card">
+						<li class="card reveal">
 							<span class="num" aria-hidden="true">3</span>
 							<h3>Wake up fresh</h3>
 							<p>Your watch taps you awake. Your iPhone keeps a backup alarm, just in case.</p>
@@ -145,32 +159,32 @@
 						starts counting once you've drifted off.
 					</p>
 					<ul class="modes">
-						<li class="card">
-							<img src="/assets/images/kip/kip-charge-3.webp" alt="" width="96" height="96" loading="lazy" />
+						<li class="card reveal">
+							<span class="art" aria-hidden="true"><img class="extras" src="/assets/images/kip/kip-mode-quick-extras.webp" alt="" loading="lazy" /><img class="idle-sway" src="/assets/images/kip/kip-mode-quick-kip.webp" alt="" loading="lazy" /></span>
 							<p class="len"><span>10</span> min asleep</p>
 							<h3>Quick Nap</h3>
 							<p>A quick reset when you're flagging.</p>
 						</li>
-						<li class="card">
-							<img src="/assets/images/kip/kip-charge-5.webp" alt="" width="96" height="96" loading="lazy" />
+						<li class="card reveal">
+							<span class="art" aria-hidden="true"><img class="extras" src="/assets/images/kip/kip-mode-power-extras.webp" alt="" loading="lazy" /><img class="idle-breathe" src="/assets/images/kip/kip-mode-power-kip.webp" alt="" loading="lazy" /></span>
 							<p class="len"><span>15</span> min asleep</p>
 							<h3>Power Nap</h3>
 							<p>The everyday nap. Set it anywhere from 10 to 20 minutes.</p>
 						</li>
-						<li class="card coffee">
-							<img src="/assets/images/kip/kip-coffee.webp" alt="" width="96" height="96" loading="lazy" />
+						<li class="card coffee reveal">
+							<img class="idle-bob" src="/assets/images/kip/kip-coffee.webp" alt="" width="96" height="96" loading="lazy" />
 							<p class="len"><span>15</span> min asleep</p>
 							<h3>Coffee Nap</h3>
 							<p>The Nappuccino. Coffee first, then wake as it kicks in.</p>
 						</li>
-						<li class="card">
-							<img src="/assets/images/kip/kip-onboard-bedtime.webp" alt="" width="96" height="96" loading="lazy" />
+						<li class="card reveal">
+							<span class="art" aria-hidden="true"><img class="extras" src="/assets/images/kip/kip-mode-long-extras.webp" alt="" loading="lazy" /><img class="idle-breathe long" src="/assets/images/kip/kip-mode-long-kip.webp" alt="" loading="lazy" /></span>
 							<p class="len"><span>45</span> min timer</p>
 							<h3>Long Nap</h3>
 							<p>For when you have time for a proper rest.</p>
 						</li>
-						<li class="card">
-							<img src="/assets/images/kip/kip-napping.webp" alt="" width="96" height="96" loading="lazy" />
+						<li class="card reveal">
+							<span class="art" aria-hidden="true"><img class="extras" src="/assets/images/kip/kip-mode-full-extras.webp" alt="" loading="lazy" /><img class="idle-breathe" src="/assets/images/kip/kip-mode-full-kip.webp" alt="" loading="lazy" /></span>
 							<p class="len"><span>95</span> min timer</p>
 							<h3>Full Cycle</h3>
 							<p>One whole sleep cycle, so you wake at the end of it.</p>
@@ -181,7 +195,7 @@
 
 			<section class="band" aria-label="Features">
 				<div class="wrap">
-					<div class="feature">
+					<div class="feature reveal">
 						<div class="phone">
 							<img
 								src="/assets/images/kip/home-400.webp"
@@ -203,7 +217,7 @@
 						</div>
 					</div>
 
-					<div class="feature">
+					<div class="feature reveal">
 						<div class="phone">
 							<img
 								src="/assets/images/kip/history-400.webp"
@@ -226,7 +240,7 @@
 						</div>
 					</div>
 
-					<div class="feature">
+					<div class="feature reveal">
 						<div class="phone">
 							<img
 								src="/assets/images/kip/trends-400.webp"
@@ -256,7 +270,7 @@
 					<h2 id="pro-title">Free, with a little extra</h2>
 					<p class="band-intro">Every nap mode is free, for good. Kip Pro adds the learning.</p>
 					<div class="pro">
-						<div class="card">
+						<div class="card reveal">
 							<h3>Free</h3>
 							<ul>
 								<li>All five nap modes</li>
@@ -266,7 +280,7 @@
 								<li>Live Activity, widgets, Siri and Control Center</li>
 							</ul>
 						</div>
-						<div class="card">
+						<div class="card reveal">
 							<h3>Kip Pro</h3>
 							<ul>
 								<li>A nap tip each day, from your own naps</li>
@@ -281,7 +295,7 @@
 
 			<section class="band" aria-labelledby="private-title">
 				<div class="wrap private">
-					<img src="/assets/images/kip/kip-napping.webp" alt="" width="140" height="140" loading="lazy" />
+					<img class="idle-breathe" src="/assets/images/kip/kip-napping.webp" alt="" width="140" height="140" loading="lazy" />
 					<h2 id="private-title">Private by design</h2>
 					<p>
 						Your naps stay on your iPhone and Apple Watch. No account, no

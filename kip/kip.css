@@ -298,7 +298,8 @@ main {
 	background: linear-gradient(160deg, #4f4788, var(--card));
 	box-shadow: inset 0 0 0 1.5px rgba(255, 200, 97, 0.55);
 }
-.modes img {
+.modes .art,
+.modes > li > img {
 	position: absolute;
 	top: 6px;
 	right: 6px;
@@ -485,4 +486,104 @@ main {
 }
 .support-header {
 	padding-bottom: 32px;
+}
+
+/* --- Kip's idle moves, matching the app (KipIdle in KipScreen.swift): pivot on the feet; off with Reduce Motion --- */
+@media (prefers-reduced-motion: no-preference) {
+	.idle-breathe,
+	.idle-sway,
+	.idle-bob,
+	.idle-bounce {
+		transform-origin: 50% 88%;
+		animation-iteration-count: infinite;
+		will-change: transform;
+	}
+	/* asleep: 1.00 to 1.03 and back over 5 s */
+	.idle-breathe {
+		animation: kip-breathe 5s ease-in-out infinite;
+	}
+	/* drowsy: ±5° over 4.5 s */
+	.idle-sway {
+		animation: kip-sway 4.5s ease-in-out infinite;
+	}
+	/* awake: a 7% knee-dip every 1.5 s */
+	.idle-bob {
+		animation: kip-bob 1.5s ease-in-out infinite;
+	}
+	/* bright-eyed: quicker and deeper */
+	.idle-bounce {
+		animation: kip-bounce 1s ease-in-out infinite;
+	}
+	/* the mode cards' Kips, per the art thread: Quick sways on its feet, the sleepers breathe from the ground up */
+	.modes .idle-sway {
+		transform-origin: 52% 87%;
+	}
+	.modes .idle-breathe {
+		transform-origin: 50% 87%;
+		animation-name: kip-breathe-up;
+	}
+	.modes .idle-breathe.long {
+		transform-origin: 50% 82%;
+	}
+	/* z's, bolt, moon and stars float gently behind */
+	.modes .extras {
+		animation: kip-float 6s ease-in-out infinite;
+	}
+	/* cards don't all move in step */
+	.modes li:nth-child(2) img { animation-delay: -0.4s; }
+	.modes li:nth-child(3) img { animation-delay: -0.9s; }
+	.modes li:nth-child(4) img { animation-delay: -1.7s; }
+	.modes li:nth-child(5) img { animation-delay: -2.6s; }
+	.modes .extras { animation-delay: -1.2s; }
+}
+@keyframes kip-breathe {
+	50% { transform: scale(1.03); }
+}
+@keyframes kip-breathe-up {
+	50% { transform: scaleY(1.03); }
+}
+@keyframes kip-float {
+	50% { transform: translateY(-3px); opacity: 0.75; }
+}
+@keyframes kip-sway {
+	25% { transform: rotate(5deg); }
+	75% { transform: rotate(-5deg); }
+}
+@keyframes kip-bob {
+	50% { transform: scale(1.03, 0.93); }
+}
+@keyframes kip-bounce {
+	50% { transform: scale(1.045, 0.9); }
+}
+
+.modes .art img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* Scroll reveal (set up by a small script in <head>, skipped with Reduce Motion) */
+.js .reveal {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.in {
+	opacity: 1;
+	transform: none;
+}
+.js .modes .reveal:nth-child(2), .js .steps .reveal:nth-child(2) { transition-delay: 0.08s; }
+.js .modes .reveal:nth-child(3), .js .steps .reveal:nth-child(3) { transition-delay: 0.16s; }
+.js .modes .reveal:nth-child(4) { transition-delay: 0.24s; }
+.js .modes .reveal:nth-child(5) { transition-delay: 0.32s; }
+
+/* The hero's stars twinkle slowly */
+@media (prefers-reduced-motion: no-preference) {
+	.hero::before {
+		animation: kip-twinkle 7s ease-in-out infinite;
+	}
+}
+@keyframes kip-twinkle {
+	50% { opacity: 0.45; }
 }
