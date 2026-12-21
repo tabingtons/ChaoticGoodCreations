@@ -42,6 +42,13 @@
 		linear-gradient(135deg, #a5552a 0%, #4f6a43 100%);
 }
 
+/* No card artwork yet: Kip's dusk sky, with the Home screenshot on wide screens */
+.project-card.kip {
+	background: url(../../images/kip/home-800.webp) right 2rem top 2rem / auto 140%
+			no-repeat,
+		linear-gradient(160deg, #3b3663 0%, #1d1a33 100%);
+}
+
 /* === PROJECT CARD ELEMENTS === */
 .project-header {
 	display: flex;
@@ -265,6 +272,10 @@
 
 	.project-card.glanta {
 		background: linear-gradient(160deg, #a5552a 0%, #4f6a43 100%);
+	}
+
+	.project-card.kip {
+		background: linear-gradient(160deg, #3b3663 0%, #1d1a33 100%);
 	}
 
 	.project-details {
