@@ -13,6 +13,8 @@
     "/keepsake/journal/articles/family-memories-privacy/index": "/keepsake/journal/articles/family-memories-privacy/",
     "/keepsake/journal/articles/family-memories-privacy/index.html": "/keepsake/journal/articles/family-memories-privacy/",
     "/keepsake/journal/articles/what-to-do-with-childrens-artwork.html": "/keepsake/journal/articles/what-to-do-with-childrens-artwork/",
+    "/keepsake/journal/articles/what-to-do-with-childhood-things-your-parents-kept/index": "/keepsake/journal/articles/what-to-do-with-childhood-things-your-parents-kept/",
+    "/keepsake/journal/articles/what-to-do-with-childhood-things-your-parents-kept/index.html": "/keepsake/journal/articles/what-to-do-with-childhood-things-your-parents-kept/",
     "/keepsake/journal/articles/what-to-do-with-a-year-of-school-artwork/index": "/keepsake/journal/articles/what-to-do-with-a-year-of-school-artwork/",
     "/keepsake/journal/articles/what-to-do-with-a-year-of-school-artwork/index.html": "/keepsake/journal/articles/what-to-do-with-a-year-of-school-artwork/",
     "/keepsake/journal/articles/what-to-do-with-kids-christmas-crafts/index":"/keepsake/journal/articles/what-to-do-with-kids-christmas-crafts/",
