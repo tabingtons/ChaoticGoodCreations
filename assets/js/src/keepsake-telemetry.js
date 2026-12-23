@@ -1,7 +1,13 @@
 import TelemetryDeck from "@telemetrydeck/sdk";
 
 const APP_ID = "C3D89652-51B1-44C3-9D3A-1B99E66B1E12";
-const KEEPSAKE_APP_STORE_ID = "6760719322";
+
+// App Store IDs whose links count as App Store clicks. Kip's page also counts
+// any App Store link on it, so nothing here needs changing when Kip launches.
+const APP_STORE_IDS = {
+  "6760719322": "keepsake",
+  "6837875183": "glanta"
+};
 
 
 // ------------------------------------------------------------
@@ -36,8 +42,20 @@ const td = new TelemetryDeck({
 // Helpers
 // ------------------------------------------------------------
 
+// Which app the page belongs to, so one website app can report on each of them
+function getPageApp() {
+  const match = window.location.pathname.match(/^\/(glanta|kip)(\/|$)/);
+
+  return match ? match[1] : "keepsake";
+}
+
+
 function getPageSource() {
   const path = window.location.pathname;
+
+  if (getPageApp() !== "keepsake") {
+    return path.includes("/press") ? "presskit" : "homepage";
+  }
 
   if (path.includes("/journal/articles/")) {
     return "article";
@@ -72,16 +90,19 @@ function getArticleSlug() {
 }
 
 
-function isKeepsakeAppStoreLink(link) {
+// The app an App Store link points to, or null if it isn't one we count
+function getAppStoreLinkApp(link) {
   try {
     const url = new URL(link.href);
+    const match = url.pathname.match(/\/id(\d+)$/);
 
-    return (
-      url.hostname === "apps.apple.com" &&
-      url.pathname.endsWith(`/id${KEEPSAKE_APP_STORE_ID}`)
-    );
+    if (url.hostname !== "apps.apple.com" || !match) {
+      return null;
+    }
+
+    return APP_STORE_IDS[match[1]] || (getPageApp() === "kip" ? "kip" : null);
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -146,6 +167,7 @@ function getAttribution() {
 
 function baseParameters() {
   const parameters = {
+    app: getPageApp(),
     source: getPageSource(),
     path: window.location.pathname,
     ...getAttribution()
@@ -257,8 +279,11 @@ document.addEventListener("click", event => {
   }
 
   // App Store links
-  if (isKeepsakeAppStoreLink(link)) {
+  const linkApp = getAppStoreLinkApp(link);
+
+  if (linkApp) {
     const extra = {
+      app: linkApp,
       placement: link.dataset.placement || "unknown",
       ct: new URL(link.href).searchParams.get("ct") || "none"
     };
